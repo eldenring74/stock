@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종목 상세 — StockView</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">SV</span>StockView</a>
+    <nav class="menu">
+      <a href="index.html#chart">차트</a><a href="index.html#markets">시장</a><a href="index.html#heatmap">히트맵</a><a href="index.html#news">뉴스</a>
+    </nav>
+    <div class="search"><input id="search" type="text" placeholder="종목 검색 (예: 삼성, AAPL)" autocomplete="off"><div id="sugg" class="sugg"></div></div>
+    <button class="btn ghost" id="themeBtn">🌙 / ☀️</button>
+  </div>
+</header>
+
+<main class="detail">
+  <div class="crumb"><a href="index.html">홈</a> › <span id="crumbCat"></span> › <b id="crumbName"></b></div>
+  <div class="d-head">
+    <div>
+      <h1 id="dName">—</h1>
+      <div class="price"><span id="dPrice">—</span> <span id="dChg" class="chg"></span></div>
+    </div>
+    <div class="d-actions">
+      <button class="btn" id="favBtn">☆ 관심종목</button>
+    </div>
+  </div>
+
+  <div class="d-grid">
+    <div class="chart-card" style="position:relative">
+      <div class="chart-head">
+        <div class="tf" id="type"><button data-t="candle" class="on">캔들</button><button data-t="line">라인</button></div>
+        <div class="tf" id="tf">
+          <button data-n="30">1M</button><button data-n="60" class="on">3M</button><button data-n="120">6M</button><button data-n="250">1Y</button>
+        </div>
+      </div>
+      <div id="tip" class="tip"></div>
+      <canvas id="chartCanvas"></canvas>
+      <small style="color:var(--mut)">주황선: 20일 이동평균 · 마우스를 올리면 시/고/저/종가 표시</small>
+    </div>
+    <aside class="watch">
+      <h3>주요 지표</h3>
+      <table id="stats" class="stats"></table>
+      <h3 style="margin-top:20px">모의 주문</h3>
+      <div class="order">
+        <input id="qty" type="number" min="1" value="10">
+        <button class="btn buy" id="buy">매수</button>
+        <button class="btn sell" id="sell">매도</button>
+      </div>
+      <div id="orderMsg" class="msg"></div>
+    </aside>
+  </div>
+
+  <h2 style="margin-top:34px">같은 분류의 종목</h2>
+  <div class="cards" id="related"></div>
+
+  <h2 style="margin-top:34px">관련 뉴스 (샘플)</h2>
+  <div class="news" id="newsList"></div>
+</main>
+
+<footer><p>학습용 로컬 데모이며 TradingView와 무관합니다. 모든 시세는 무작위 샘플 데이터이며 투자 조언이 아닙니다.</p></footer>
+
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="stock.js"></script>
+</body>
+</html>

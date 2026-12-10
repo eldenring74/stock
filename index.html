@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockView — 차트와 시장 한눈에 보기 (로컬)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#"><span class="logo-mark">SV</span>StockView</a>
+    <nav class="menu">
+      <a href="#chart">차트</a>
+      <a href="#markets">시장</a>
+      <a href="#heatmap">히트맵</a>
+      <a href="#news">뉴스</a>
+      <a href="#features">기능</a>
+    </nav>
+    <div class="search"><input id="search" type="text" placeholder="종목 검색 (예: 삼성, AAPL)" autocomplete="off"><div id="sugg" class="sugg"></div></div>
+    <button class="btn ghost" id="themeBtn">🌙 / ☀️</button>
+    <button class="btn primary">무료로 시작</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>모든 시장을 한 화면에서.<br><span>차트로 보고, 아이디어를 나누세요.</span></h1>
+  <p>주식, 지수, 환율, 암호화폐까지 — 로컬에서 동작하는 TradingView 스타일 대시보드입니다.</p>
+  <div class="hero-actions">
+    <a class="btn primary big" href="#chart">차트 열기</a>
+    <a class="btn ghost big" href="#markets">시장 보기</a>
+  </div>
+  <div class="ticker" id="ticker"></div>
+</section>
+
+<section class="wrap" id="chart">
+  <div class="chart-card">
+    <div class="chart-head">
+      <div>
+        <div class="sym" id="chartSym">삼성전자 · 005930</div>
+        <div class="price"><span id="chartPrice">—</span> <span id="chartChg" class="chg">—</span></div>
+      </div>
+      <div class="tf" id="tf">
+        <button data-n="30">1M</button>
+        <button data-n="60" class="on">3M</button>
+        <button data-n="120">6M</button>
+        <button data-n="250">1Y</button>
+      </div>
+    </div>
+    <canvas id="chartCanvas"></canvas>
+  </div>
+  <aside class="watch">
+    <h3>관심종목</h3>
+    <table id="watch"></table>
+  </aside>
+</section>
+
+<section class="wrap col" id="markets">
+  <h2>시장 현황</h2>
+  <div class="tabs" id="tabs">
+    <button data-k="indices" class="on">지수</button>
+    <button data-k="stocks">주식</button>
+    <button data-k="fx">환율</button>
+    <button data-k="crypto">암호화폐</button>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="wrap col" id="heatmap">
+  <h2>주식 히트맵</h2>
+  <div class="heat" id="heat"></div>
+</section>
+
+<section class="wrap col" id="news">
+  <h2>주요 뉴스 (샘플)</h2>
+  <div class="news" id="newsList"></div>
+</section>
+
+<section class="wrap col" id="features">
+  <h2>기능</h2>
+  <div class="feat">
+    <div><b>📈 고급 차트</b><p>캔들스틱, 이동평균선, 거래량을 지원합니다.</p></div>
+    <div><b>⭐ 관심종목</b><p>종목을 클릭하면 차트가 즉시 바뀝니다.</p></div>
+    <div><b>🌗 다크/라이트</b><p>테마를 전환하고 설정은 저장됩니다.</p></div>
+    <div><b>🔌 오프라인</b><p>외부 라이브러리 없이 로컬에서 동작합니다.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>이 페이지는 학습용 로컬 데모이며 TradingView와 무관합니다. 모든 시세는 무작위 샘플 데이터이며 투자 조언이 아닙니다.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
